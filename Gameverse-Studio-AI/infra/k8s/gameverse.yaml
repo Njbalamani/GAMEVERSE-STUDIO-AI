@@ -1,0 +1,236 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gameverse
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gameverse-config
+  namespace: gameverse
+data:
+  SPRING_PROFILES_ACTIVE: postgres
+  SERVER_PORT: "8080"
+  DB_URL: jdbc:postgresql://postgres:5432/gameverse
+  DB_USERNAME: gameverse
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+  AI_BASE_URL: http://ai-engine:8000
+  FLYWAY_ENABLED: "true"
+  JPA_DDL_AUTO: validate
+  SEED_ENABLED: "true"
+  CORS_ORIGINS: http://gameverse.local
+  STORAGE_DIR: /app/storage/assets
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gameverse-secrets
+  namespace: gameverse
+type: Opaque
+stringData:
+  DB_PASSWORD: change-me-db-password
+  JWT_SECRET: change-me-in-production-please-use-a-long-random-secret-value-1234567890
+  SEED_ADMIN_PASSWORD: Admin@12345
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: gameverse
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{ containerPort: 5432 }]
+          env:
+            - name: POSTGRES_DB
+              value: gameverse
+            - name: POSTGRES_USER
+              value: gameverse
+            - name: POSTGRES_PASSWORD
+              valueFrom: { secretKeyRef: { name: gameverse-secrets, key: DB_PASSWORD } }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/postgresql/data }
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "gameverse", "-d", "gameverse"] }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources: { requests: { storage: 5Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: gameverse
+spec:
+  selector: { app: postgres }
+  ports: [{ port: 5432, targetPort: 5432 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: gameverse
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          args: ["--appendonly", "yes"]
+          ports: [{ containerPort: 6379 }]
+          readinessProbe:
+            exec: { command: ["redis-cli", "ping"] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: gameverse
+spec:
+  selector: { app: redis }
+  ports: [{ port: 6379, targetPort: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-engine
+  namespace: gameverse
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: ai-engine }
+  template:
+    metadata:
+      labels: { app: ai-engine }
+    spec:
+      containers:
+        - name: ai-engine
+          image: gameverse/ai-engine:1.3.0
+          ports: [{ containerPort: 8000 }]
+          readinessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-engine
+  namespace: gameverse
+spec:
+  selector: { app: ai-engine }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: gameverse
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: backend }
+  template:
+    metadata:
+      labels: { app: backend }
+    spec:
+      containers:
+        - name: backend
+          image: gameverse/backend:1.0.0
+          ports: [{ containerPort: 8080 }]
+          envFrom:
+            - configMapRef: { name: gameverse-config }
+            - secretRef: { name: gameverse-secrets }
+          volumeMounts:
+            - { name: storage, mountPath: /app/storage }
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { cpu: "1", memory: 1Gi }
+      volumes:
+        - name: storage
+          persistentVolumeClaim: { claimName: backend-storage }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backend-storage
+  namespace: gameverse
+spec:
+  accessModes: ["ReadWriteMany"]
+  resources: { requests: { storage: 10Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: gameverse
+spec:
+  selector: { app: backend }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: gameverse
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: frontend }
+  template:
+    metadata:
+      labels: { app: frontend }
+    spec:
+      containers:
+        - name: frontend
+          image: gameverse/frontend:1.0.0
+          ports: [{ containerPort: 80 }]
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: gameverse
+spec:
+  selector: { app: frontend }
+  ports: [{ port: 80, targetPort: 80 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gameverse
+  namespace: gameverse
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: gameverse.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: frontend, port: { number: 80 } }

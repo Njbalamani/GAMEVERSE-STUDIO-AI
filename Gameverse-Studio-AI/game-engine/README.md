@@ -1,0 +1,3 @@
+# Game Engine Layer
+
+Implemented as a browser runtime, not a standalone native engine. Actual code: `frontend/src/three/SceneEditor.tsx`, `frontend/src/pages/ScenesPage.tsx`, `backend` scene persistence entities/services. Capabilities: primitive object creation/transform, camera and light control, scene JSON serialization, version history and restore, GLB import/export via three.js. Runtime physics, scripting VM and terrain generation are **planned**, not implemented.

@@ -1,0 +1,24 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+ai-engine/.venv/
+ai-engine/__pycache__/
+**/__pycache__/
+*.pyc
+
+# runtime
+storage/assets/*
+!storage/assets/.gitkeep
+*.log
+*.pid
+.run.*
+
+# env & IDE
+.env
+.env.local
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="GAMEVERSE STUDIO AI cinematic hero">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050614"/><stop offset=".45" stop-color="#0b1030"/><stop offset="1" stop-color="#1a0836"/></linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#8b5cf6" stop-opacity=".75"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d1638"/><stop offset="1" stop-color="#04050f"/></linearGradient>
+  </defs>
+  <rect width="1600" height="520" fill="url(#sky)"/>
+  <g fill="#ffffff">
+    <circle cx="120" cy="70" r="1.2" opacity=".7"/><circle cx="260" cy="130" r="1" opacity=".5"/><circle cx="410" cy="55" r="1.4" opacity=".6"/><circle cx="590" cy="110" r="1" opacity=".4"/><circle cx="720" cy="40" r="1.2" opacity=".8"/><circle cx="980" cy="90" r="1" opacity=".5"/><circle cx="1180" cy="50" r="1.5" opacity=".6"/><circle cx="1390" cy="120" r="1" opacity=".5"/><circle cx="1510" cy="70" r="1.2" opacity=".7"/>
+  </g>
+  <circle cx="1120" cy="190" r="230" fill="url(#halo)"/>
+  <circle cx="1120" cy="190" r="96" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity=".45"/>
+  <circle cx="1120" cy="190" r="130" fill="none" stroke="#8b5cf6" stroke-width="1" opacity=".3" stroke-dasharray="6 10"/>
+  <path d="M0 330 L180 260 L300 300 L450 210 L610 290 L760 230 L900 300 L1060 240 L1230 310 L1400 250 L1600 320 L1600 520 L0 520Z" fill="#0a0d24" opacity=".9"/>
+  <g fill="#22d3ee" opacity=".35">
+    <rect x="90" y="300" width="8" height="40"/><rect x="110" y="285" width="6" height="55"/><rect x="320" y="270" width="10" height="70"/><rect x="345" y="292" width="7" height="48"/><rect x="670" y="265" width="9" height="75"/><rect x="700" y="285" width="6" height="55"/><rect x="1280" y="280" width="9" height="70"/><rect x="1305" y="295" width="6" height="55"/>
+  </g>
+  <rect y="360" width="1600" height="160" fill="url(#floor)"/>
+  <g stroke="#8b5cf6" opacity=".22">
+    <path d="M800 360 L0 520 M800 360 L250 520 M800 360 L520 520 M800 360 L800 520 M800 360 L1080 520 M800 360 L1350 520 M800 360 L1600 520"/>
+    <path d="M0 400 H1600 M0 440 H1600 M0 485 H1600"/>
+  </g>
+  <g transform="translate(870 150)">
+    <rect x="0" y="0" width="430" height="240" rx="14" fill="#070b20" stroke="url(#neon)" stroke-width="2" opacity=".92"/>
+    <rect x="18" y="18" width="394" height="28" rx="6" fill="#11183a"/>
+    <circle cx="34" cy="32" r="5" fill="#f0abfc"/><circle cx="50" cy="32" r="5" fill="#22d3ee"/><circle cx="66" cy="32" r="5" fill="#fbbf24"/>
+    <text x="86" y="37" font-family="monospace" font-size="13" fill="#c7d2fe">GAMEVERSE://scene-editor</text>
+    <rect x="18" y="58" width="110" height="182" rx="8" fill="#0d1330" stroke="#22d3ee" stroke-opacity=".35"/>
+    <g fill="#8b5cf6" opacity=".5"><rect x="30" y="72" width="86" height="10" rx="3"/><rect x="30" y="92" width="60" height="10" rx="3"/><rect x="30" y="112" width="74" height="10" rx="3"/></g>
+    <rect x="140" y="58" width="272" height="132" rx="8" fill="#060a1c" stroke="#8b5cf6" stroke-opacity=".5"/>
+    <path d="M160 170 L220 120 L270 155 L330 95 L390 150" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="220" cy="120" r="7" fill="#f0abfc"/><circle cx="330" cy="95" r="7" fill="#22d3ee"/>
+    <rect x="140" y="200" width="272" height="40" rx="8" fill="#0d1330" stroke="#f0abfc" stroke-opacity=".3"/>
+    <text x="156" y="225" font-family="monospace" font-size="11" fill="#f0abfc">AI GENERATE WORLD ▸ RENDER ▸ SHIP</text>
+  </g>
+  <g transform="translate(210 175)">
+    <path d="M40 185 L40 95 L62 62 L88 95 L88 185Z" fill="#0b1030" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M100 185 L100 120 L120 92 L145 120 L145 185Z" fill="#100a2e" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="64" cy="48" r="19" fill="#1b1746" stroke="#f0abfc" stroke-width="2"/>
+    <path d="M45 48 Q64 18 83 48 L79 68 Q64 80 49 68Z" fill="#23215c"/>
+    <circle cx="122" cy="78" r="15" fill="#15123c" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M108 78 Q122 54 136 78 L133 91 Q122 100 111 91Z" fill="#1b2a54"/>
+    <path d="M40 185 L88 185 L96 215 L32 215Z" fill="#070b20"/>
+    <path d="M100 185 L145 185 L153 215 L92 215Z" fill="#070b20"/>
+  </g>
+  <g transform="translate(80 55)">
+    <text x="0" y="58" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">GAMEVERSE</text>
+    <text x="8" y="106" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="600" fill="url(#neon)">STUDIO AI</text>
+    <text x="8" y="140" font-family="monospace" font-size="16" fill="#a5b4fc">DESIGN · BUILD · TEST · SHIP — WITH INTELLIGENCE</text>
+  </g>
+  <rect x="0" y="0" width="1600" height="520" fill="none" stroke="#8b5cf6" stroke-opacity=".35" stroke-width="2"/>
+</svg>

@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gameverse}
+    username: ${DB_USERNAME:gameverse}
+    password: ${DB_PASSWORD:gameverse}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+  h2:
+    console:
+      enabled: false

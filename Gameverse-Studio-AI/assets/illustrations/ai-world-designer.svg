@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Original anime-inspired AI world design illustration">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#080a20"/><stop offset=".55" stop-color="#1a1040"/><stop offset="1" stop-color="#07101f"/></linearGradient>
+    <linearGradient id="n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#f0abfc"/></linearGradient>
+  </defs>
+  <rect width="1200" height="620" fill="url(#s)"/>
+  <circle cx="920" cy="140" r="86" fill="#f0abfc" opacity=".12"/><circle cx="920" cy="140" r="58" fill="none" stroke="#f0abfc" stroke-width="2" opacity=".7"/>
+  <g fill="#fff" opacity=".6"><circle cx="120" cy="90" r="1.5"/><circle cx="340" cy="60" r="1"/><circle cx="540" cy="120" r="1.4"/><circle cx="740" cy="70" r="1"/><circle cx="1080" cy="90" r="1.5"/></g>
+  <path d="M0 430 L180 330 L320 390 L470 270 L640 380 L800 300 L980 400 L1200 320 L1200 620 L0 620Z" fill="#0b1633"/>
+  <path d="M0 500 L250 420 L430 480 L650 400 L860 490 L1200 410 L1200 620 L0 620Z" fill="#08101f"/>
+  <g stroke="#22d3ee" opacity=".5" fill="none"><path d="M120 470 L120 380 L160 350 L200 380 L200 470"/><path d="M980 455 L980 350 L1020 320 L1060 350 L1060 455"/></g>
+  <g transform="translate(430 300)">
+    <path d="M0 210 L0 90 L28 50 L60 90 L60 210Z" fill="#161044" stroke="url(#n)" stroke-width="3"/>
+    <circle cx="30" cy="32" r="28" fill="#201a55" stroke="#f0abfc" stroke-width="3"/>
+    <path d="M2 34 Q30 -6 58 34 L52 60 Q30 78 8 60Z" fill="#2b2470"/>
+    <path d="M18 40 Q30 30 42 40" fill="none" stroke="#22d3ee" stroke-width="2"/>
+    <path d="M0 210 L60 210 L70 245 L-10 245Z" fill="#070a1c"/>
+  </g>
+  <g transform="translate(40 110)" font-family="monospace">
+    <rect width="330" height="230" rx="12" fill="#070c20" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="20" y="36" fill="#22d3ee" font-size="17">WORLD://AETHERION</text>
+    <path d="M20 190 L80 130 L130 160 L190 90 L250 150 L305 110" fill="none" stroke="#f0abfc" stroke-width="2"/>
+    <text x="20" y="215" fill="#a5b4fc" font-size="12">TERRAIN · LORE · QUESTS · AI DRAFT</text>
+  </g>
+  <text x="1160" y="590" text-anchor="end" font-family="monospace" font-size="12" fill="#a5b4fc">Original artwork · GAMEVERSE STUDIO AI · 2026</text>
+</svg>
